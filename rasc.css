@@ -1,0 +1,658 @@
+/* Estilos Gerais */
+:root {
+    --primary-color: #28a745; /* Verde para sustentabilidade */
+    --secondary-color: #007bff; /* Azul para tecnologia/inovação */
+    --text-color: #343a40; /* Texto mais escuro para melhor legibilidade */
+    --background-color: #f0f8f0; /* Um verde bem clarinho para o fundo */
+    --card-background: #ffffff;
+    --footer-background: #212529; /* Fundo do rodapé mais escuro */
+    --footer-text-color: #ffffff;
+    --dark-mode-bg: #121212; /* Fundo principal do modo escuro: cinza muito escuro */
+    --dark-mode-text: #e0e0e0; /* Texto principal do modo escuro: cinza claro */
+    --dark-mode-card-bg: #1e1e1e; /* Fundo de cards no modo escuro: um pouco mais claro que o bg */
+    --dark-mode-header-bg: #1f1f1f; /* Fundo do cabeçalho no modo escuro */
+    --dark-mode-border: #333333; /* Borda para elementos no modo escuro */
+    --accent-color: #ffc107; /* Amarelo para destaque */
+    --light-gray: #e9ecef; /* Cinza claro para detalhes */
+    --border-radius-lg: 15px;
+    --border-radius-md: 8px;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif; /* Fonte mais legível para o corpo */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: linear-gradient(to bottom right, var(--background-color), var(--light-gray));
+    color: var(--text-color);
+    line-height: 1.7; /* Aumenta um pouco o espaçamento entre linhas */
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif; /* Fonte mais impactante para títulos */
+    color: var(--primary-color);
+}
+
+/* Modo Escuro */
+body.dark-mode {
+    background: var(--dark-mode-bg); /* Fundo principal mais escuro */
+    color: var(--dark-mode-text); /* Texto mais claro */
+}
+
+body.dark-mode .card {
+    background-color: var(--dark-mode-card-bg); /* Fundo dos cards no modo escuro */
+    color: var(--dark-mode-text);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5); /* Sombra mais escura para contraste */
+    border-top: 6px solid var(--primary-color); /* Mantém a borda verde */
+}
+
+body.dark-mode header {
+    background: var(--dark-mode-header-bg); /* Fundo do cabeçalho no modo escuro */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+body.dark-mode header.scrolled {
+    background-color: rgba(30, 30, 30, 0.95); /* Fundo do cabeçalho transparente ao rolar */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+body.dark-mode footer {
+    background-color: var(--dark-mode-header-bg); /* Fundo do rodapé no modo escuro */
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.4);
+}
+
+body.dark-mode nav ul li a {
+    color: var(--dark-mode-text);
+}
+
+body.dark-mode .logo {
+    color: var(--dark-mode-text);
+}
+
+body.dark-mode .cta-button,
+body.dark-mode .submit-button {
+    background-color: var(--primary-color); /* Mantém o verde para botões principais */
+    color: var(--footer-text-color);
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background-color: var(--dark-mode-border); /* Fundo dos inputs no modo escuro */
+    color: var(--dark-mode-text);
+    border-color: var(--dark-mode-border);
+}
+
+body.dark-mode .form-section form {
+    background-color: var(--dark-mode-card-bg); /* Fundo do formulário no modo escuro */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-left: 6px solid var(--secondary-color); /* Mantém a borda azul */
+}
+
+body.dark-mode .info-section h2,
+body.dark-mode .form-section h2,
+body.dark-mode .contact-section h2 {
+    color: var(--primary-color); /* Mantém o verde para títulos de seção */
+}
+
+body.dark-mode .info-section p,
+body.dark-mode .form-section p,
+body.dark-mode .contact-section p {
+    color: var(--dark-mode-text);
+}
+
+body.dark-mode .form-group label {
+    color: var(--dark-mode-text);
+}
+
+body.dark-mode #formMessage {
+    background-color: #2e4a33; /* Um verde mais escuro para a mensagem de sucesso */
+    color: var(--dark-mode-text);
+    border: 1px solid var(--primary-color);
+}
+
+
+/* Cabeçalho e Navegação */
+header {
+    background: linear-gradient(to right, var(--primary-color), #34a853); /* Gradiente no header */
+    color: var(--footer-text-color);
+    padding: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; /* Adiciona backdrop-filter */
+}
+
+/* Efeito Sticky para o cabeçalho */
+header.scrolled {
+    background-color: rgba(40, 167, 69, 0.9); /* Fundo um pouco transparente ao rolar */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px); /* Efeito de desfoque */
+    -webkit-backdrop-filter: blur(5px); /* Compatibilidade Safari */
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 80%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 2rem; /* Aumenta o tamanho do logo */
+    font-weight: 700; /* Mais negrito */
+    color: var(--footer-text-color);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px; /* Aumenta o espaçamento */
+}
+
+nav ul li a {
+    color: var(--footer-text-color);
+    text-decoration: none;
+    font-weight: 600; /* Mais negrito */
+    transition: color 0.3s ease, transform 0.2s ease;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px; /* Sublinhado mais grosso */
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease-out;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+nav ul li a:hover {
+    color: var(--accent-color);
+    transform: translateY(-3px); /* Efeito de levantar mais pronunciado */
+}
+
+#darkModeToggle {
+    background-color: var(--secondary-color);
+    color: var(--footer-text-color);
+    border: none;
+    padding: 10px 20px; /* Ajusta padding */
+    border-radius: 30px; /* Mais arredondado */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#darkModeToggle:hover {
+    background-color: #0056b3;
+    transform: scale(1.08); /* Zoom um pouco maior */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Conteúdo Principal */
+main {
+    padding-top: 80px;
+}
+
+/* Seções */
+section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 40px auto; /* Adiciona margem superior e inferior para separar as seções */
+    position: relative;
+    background-color: var(--card-background);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Sombra mais suave e espalhada */
+    overflow: hidden;
+}
+
+/* Remove o fundo branco da primeira seção (hero) */
+#home {
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0; /* Remove margem para ocupar toda a largura */
+    padding: 0;
+}
+
+.hero {
+    background: url('img/agro-hero2.png') no-repeat center center/cover;
+    background-attachment: fixed; /* Efeito de paralaxe */
+    color: var(--footer-text-color);
+    height: 600px; /* Altura da seção hero */
+    display: flex;
+    align-items: center; /* Centraliza verticalmente o hero-content */
+    justify-content: flex-start; /* Alinha o conteúdo à esquerda */
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.75); /* Overlay mais escuro para melhor contraste do texto na imagem do campo */
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeInDown 1.2s ease-out; /* Animação mais longa */
+    padding: 20px;
+    max-width: 550px; /* Aumentei um pouco a largura máxima para o texto se espalhar mais */
+    text-align: left; /* Alinha o texto à esquerda dentro do hero-content */
+    margin-left: 8%; /* Adiciona uma margem à esquerda para afastar do canto */
+    /* Ajustes para o botão "Saiba Mais" */
+    display: flex; /* Transforma em flex container */
+    flex-direction: column; /* Organiza os itens em coluna */
+    align-items: flex-start; /* Alinha os itens ao início (esquerda) */
+    justify-content: center; /* Centraliza verticalmente os itens dentro do hero-content */
+    height: 100%; /* Ocupa toda a altura disponível do hero */
+    box-sizing: border-box; /* Inclui padding na altura */
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero h1 {
+    font-size: 4.5rem; /* Aumenta o tamanho do título */
+    margin-bottom: 10px; /* Reduzi a margem inferior */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 2rem; /* Aumenta o tamanho do parágrafo */
+    margin-bottom: 25px; /* Reduzi a margem inferior */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    font-weight: 400;
+}
+
+.cta-button {
+    background-color: var(--accent-color);
+    color: var(--text-color); /* Cor do texto mais escura para contraste */
+    padding: 15px 30px; /* REDUZIDO: Diminui o padding para deixar o botão menor */
+    text-decoration: none;
+    border-radius: 35px; /* Mais arredondado */
+    font-size: 1.2rem; /* REDUZIDO: Diminui o tamanho da fonte */
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-weight: 700; /* Mais negrito */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    margin-top: 0; /* Garante que não há margem superior extra */
+}
+
+.cta-button:hover {
+    background-color: #e0a800;
+    transform: translateY(-5px) scale(1.03); /* Ajustei o translateY para ser proporcional ao novo tamanho */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Botão de Rolagem para Baixo */
+.scroll-down-button {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: bounce 2s infinite; /* Animação de "pulso" */
+}
+
+.scroll-down-button a {
+    display: block;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.2); /* Fundo transparente */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--footer-text-color);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.scroll-down-button a:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.scroll-down-button svg {
+    width: 30px;
+    height: 30px;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-15px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-7px);
+    }
+}
+
+
+.info-section h2, .form-section h2, .contact-section h2 {
+    font-size: 3.2rem; /* Aumenta o tamanho da fonte */
+    margin-bottom: 35px;
+    color: var(--primary-color);
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.info-section h2::after, .form-section h2::after, .contact-section h2::after {
+    content: '';
+    position: absolute;
+    width: 100px; /* Sublinhado mais largo */
+    height: 5px; /* Sublinhado mais grosso */
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-color);
+    border-radius: 3px;
+}
+
+.info-section p, .form-section p, .contact-section p {
+    font-size: 1.25rem; /* Aumenta o tamanho da fonte */
+    margin-bottom: 30px;
+    max-width: 850px; /* Aumenta a largura máxima do parágrafo */
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--text-color);
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: var(--card-background);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* Sombra mais pronunciada */
+    padding: 40px; /* Aumenta o padding */
+    width: 350px; /* Aumenta a largura */
+    text-align: left;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-top: 6px solid var(--primary-color); /* Borda superior mais grossa */
+}
+
+.card:hover {
+    transform: translateY(-18px) scale(1.03); /* Efeito de levantar e zoom mais pronunciado */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.card h3 {
+    color: var(--secondary-color);
+    margin-top: 0;
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+}
+
+.card p {
+    font-size: 1.15rem;
+    color: var(--text-color);
+}
+
+/* Formulário */
+.form-section form {
+    background-color: var(--card-background);
+    padding: 50px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 700px; /* Aumenta a largura máxima */
+    margin: 50px auto;
+    text-align: left;
+    border-left: 6px solid var(--secondary-color); /* Borda lateral mais grossa */
+}
+
+.form-group {
+    margin-bottom: 28px; /* Aumenta o espaçamento */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600; /* Mais negrito */
+    color: var(--text-color);
+    font-size: 1.15rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: calc(100% - 28px); /* Ajusta para padding e borda */
+    padding: 14px; /* Aumenta o padding */
+    border: 1px solid #ced4da; /* Borda mais suave */
+    border-radius: var(--border-radius-md);
+    font-size: 1.1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.25); /* Sombra mais pronunciada no foco */
+    outline: none;
+}
+
+.submit-button {
+    background-color: var(--primary-color);
+    color: var(--footer-text-color);
+    padding: 16px 35px; /* Aumenta o padding */
+    border: none;
+    border-radius: 35px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    width: auto;
+    display: inline-block;
+    margin-top: 35px;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+.submit-button:hover {
+    background-color: #218838;
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+#formMessage {
+    margin-top: 30px;
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.15rem;
+    background-color: #e6ffe6;
+    padding: 12px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--primary-color);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--footer-background);
+    color: var(--footer-text-color);
+    text-align: center;
+    padding: 3rem 0; /* Aumenta o padding */
+    margin-top: 80px; /* Mais espaço antes do rodapé */
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.2); /* Sombra mais pronunciada */
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    nav {
+        max-width: 90%;
+    }
+    .hero h1 {
+        font-size: 3.8rem;
+    }
+    .hero p {
+        font-size: 1.8rem;
+    }
+    .info-section h2, .form-section h2, .contact-section h2 {
+        font-size: 2.8rem;
+    }
+    .cards-container {
+        gap: 30px;
+    }
+    .card {
+        width: 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+        max-width: 100%;
+    }
+
+    nav ul {
+        margin-top: 15px;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    #darkModeToggle {
+        margin-top: 15px;
+        width: 100%;
+        text-align: center;
+    }
+
+    main {
+        padding-top: 180px;
+    }
+
+    .hero {
+        height: 500px;
+        justify-content: center; /* Centraliza o conteúdo em telas menores */
+        background-position: center center; /* Centraliza a imagem em telas menores */
+    }
+    .hero-content {
+        max-width: 90%; /* Aumenta a largura em telas menores */
+        margin-left: 0; /* Remove a margem esquerda em telas menores */
+        text-align: center; /* Centraliza o texto em telas menores */
+    }
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero p {
+        font-size: 1.5rem;
+    }
+
+    .cta-button {
+        padding: 12px 25px; /* Ajustado para telas menores */
+        font-size: 1.1rem; /* Ajustado para telas menores */
+    }
+
+    .info-section h2, .form-section h2, .contact-section h2 {
+        font-size: 2.5rem;
+    }
+
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .form-section form {
+        padding: 30px;
+    }
+    .scroll-down-button {
+        bottom: 15px; /* Ajusta a posição em telas menores */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+    }
+
+    .cta-button {
+        padding: 10px 20px; /* Ajustado para telas menores */
+        font-size: 1rem; /* Ajustado para telas menores */
+    }
+
+    .info-section h2, .form-section h2, .contact-section h2 {
+        font-size: 2rem;
+    }
+
+    .card h3 {
+        font-size: 1.5rem;
+    }
+
+    .card p {
+        font-size: 1.05rem;
+    }
+
+    .form-group label {
+        font-size: 1.05rem;
+    }
+
+    .form-group input, .form-group textarea {
+        font-size: 1.05rem;
+    }
+
+    .submit-button {
+        font-size: 1.2rem;
+        padding: 14px 25px;
+    }
+}
